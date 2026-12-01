@@ -1,0 +1,130 @@
+---
+title: "CoreStory CLI"
+sidebarTitle: "Overview"
+description: "Index a repository on your own machine and serve its map to coding agents over MCP."
+icon: "terminal"
+---
+
+## What is the CoreStory CLI?
+
+The CoreStory CLI is a command-line tool, `corestory`, that builds a map of a repository on your own machine and serves that map to your coding agent over MCP.
+
+The map covers how the code actually works: the code itself, broken into searchable pieces, and the **business rules** the code enforces. Each rule cites the files and lines it comes from, so your agent (or you) can check every claim against the source.
+
+**What you can do with it:**
+
+- Index a local Git repository, or a plain folder of source files, with one command
+- Ask your coding agent questions about the code and get answers grounded in cited source lines
+- Find the business rules that apply to a file or line range before you change it
+- Search the code and its rules by meaning from your terminal, without an agent
+- Keep several snapshots of the same repository and compare what changed
+
+**Supported agents:** Claude Code, GitHub Copilot (VS Code and CLI), Cursor, Codex, and any other agent that can start a local (stdio) MCP server.
+
+---
+
+## How the CLI differs from the CoreStory web app
+
+CoreStory comes in two forms. They share a name, but they are set up and used differently.
+
+| | CoreStory CLI | CoreStory web app |
+| --- | --- | --- |
+| **Where indexing runs** | On your machine | In CoreStory's cloud |
+| **Account** | None needed | CoreStory account and organization |
+| **Model costs** | Your own OpenAI, Azure OpenAI, or Anthropic key | Included in your CoreStory plan |
+| **Where the index lives** | A `.corestory/` folder inside the repository | Your CoreStory organization |
+| **How agents connect** | A local MCP server, `corestory mcp`, started in the repository | A remote MCP URL with browser sign-in ([MCP Server Setup](/getting-started/mcp-server-setup)) |
+| **Outputs** | Code search, business rules, and a graph of how they connect | PRDs, tech specs, generated documents, and chat |
+
+<Note>
+The two use different commands and different MCP tools. The MCP tools described in [MCP Server Setup](/getting-started/mcp-server-setup) belong to the web app. The CLI's tools are listed in [Connect Your Agent](/cli/connect-your-agent#what-your-agent-can-do).
+</Note>
+
+---
+
+## How it works
+
+<Steps>
+  <Step title="Set up once per machine">
+    `corestory setup` asks you to accept the Terms of Use and Privacy Policy, choose whether to share anonymous usage data, and add a model key. The CLI uses that key for two jobs: **embeddings**, which make search by meaning work, and a **completion model**, which reads the code and writes up the rules it finds.
+  </Step>
+  <Step title="Create a corpus in your repository">
+    `corestory init` creates a **corpus**, CoreStory's index of one repository. The corpus lives in a `.corestory/` folder at the repository root. Nothing is uploaded anywhere except the text your model provider needs to see.
+  </Step>
+  <Step title="Ingest a snapshot">
+    `corestory ingest` reads the repository and builds a **snapshot**: the code split into searchable chunks, embeddings for search, and the business rules found in the code, each linked to its evidence. By default it reads the working tree as it is right now, including uncommitted changes. You can ingest a branch, tag, or commit instead.
+  </Step>
+  <Step title="Connect your agent">
+    Your agent starts `corestory mcp` from the repository folder. The server answers questions about the selected snapshot: it searches, reads captured files, lists the rules for a file, and follows connections between rules and code.
+  </Step>
+</Steps>
+
+### Snapshots
+
+Each run of `corestory ingest` creates a new snapshot. Earlier snapshots are kept, and `corestory list` shows them all. Commands and the MCP server answer from the selected snapshot, which is the newest ingest unless you choose otherwise.
+
+A snapshot records the code **as it was when you ingested it**. If you edit files afterward, the snapshot does not change. Run `corestory ingest` again when you want the map to match the current code.
+
+### What a business rule looks like
+
+A rule is a short, plain statement of something the code enforces, together with the source lines that prove it. For example, ingesting a small pricing module produces rules like this:
+
+```text
+entity:sao@2_1:Rule — loyalty-discount-applies-only-to-subtotal
+  evidence:
+    src/orders.py:18–19
+    src/orders.py:4
+  summary:
+    If loyalty_member is true, the discounted subtotal is calculated as subtotal
+    multiplied by 1 minus the loyalty discount rate of 0.10 ... Shipping is added
+    after this discounted subtotal is computed, so the loyalty discount does not
+    apply to shipping.
+```
+
+Each rule has been checked to confirm that the lines it cites exist in the snapshot. That check confirms the evidence is real, not that the summary is correct. Treat rules as well-sourced leads, and read the cited lines before you rely on one.
+
+---
+
+## Quickstart
+
+<CodeGroup>
+
+```bash macOS / Linux
+curl -fsSL https://get.corestory.ai/install.sh | sh
+corestory --version
+corestory setup          # interactive: terms, telemetry, model key
+cd your-repo
+corestory init
+corestory ingest
+echo ".corestory/" >> .gitignore
+```
+
+```powershell Windows (PowerShell)
+irm https://get.corestory.ai/install.ps1 | iex
+corestory --version
+corestory setup          # interactive: terms, telemetry, model key
+cd your-repo
+corestory init
+corestory ingest
+Add-Content .gitignore ".corestory/"
+```
+
+</CodeGroup>
+
+Then [connect your agent](/cli/connect-your-agent), or try a search from the terminal:
+
+```bash
+corestory search "how is shipping cost calculated"
+```
+
+<CardGroup cols={3}>
+  <Card title="Install and Set Up" icon="download" href="/cli/install-and-setup">
+    Requirements, installers, manual install, and model keys
+  </Card>
+  <Card title="Connect Your Agent" icon="plug" href="/cli/connect-your-agent">
+    MCP configuration for Claude Code, Copilot, Cursor, and Codex
+  </Card>
+  <Card title="Command Reference" icon="book" href="/cli/command-reference">
+    Every command and option
+  </Card>
+</CardGroup>

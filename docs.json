@@ -42,6 +42,15 @@
             ]
           },
           {
+            "group": "CoreStory CLI",
+            "pages": [
+              "cli/overview",
+              "cli/install-and-setup",
+              "cli/connect-your-agent",
+              "cli/command-reference"
+            ]
+          },
+          {
             "group": "Product",
             "pages": [
               "product/chat-with-your-code",
