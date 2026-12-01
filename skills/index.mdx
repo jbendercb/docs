@@ -7,7 +7,7 @@ icon: "wand-magic-sparkles"
 
 ## What these are
 
-A **skill** is a set of instructions an agent loads when it recognizes the task. These 19 skills
+A **skill** is a set of instructions an agent loads when it recognizes the task. These 20 skills
 package the [playbooks](/playbooks/index) into that format, so an agent runs the method instead of
 you reading it and relaying the steps.
 
@@ -81,6 +81,7 @@ Copy your URL from **CoreStory → Settings → IDE Integrations**. See
 | [`spec-driven-test-generation`](https://docs.corestory.ai/.well-known/agent-skills/spec-driven-test-generation/SKILL.md) | Choose and sequence CoreStory's behavioral or end-to-end test-generation workflow. Use when the user wants tests grounded in acceptance criteria, business rules, invariants, or user journeys rather than implementation details. |
 | [`generate-tests`](https://docs.corestory.ai/.well-known/agent-skills/generate-tests/SKILL.md) | Generate unit or integration behavioral tests from CoreStory specifications. Use for business-rule, validation, authorization, state-transition, invariant, or calculation coverage; not for full user-journey E2E tests. |
 | [`generate-e2e-tests`](https://docs.corestory.ai/.well-known/agent-skills/generate-e2e-tests/SKILL.md) | Generate end-to-end tests for critical user journeys using CoreStory acceptance criteria and code intelligence. Use for journey, browser, API-to-database, or cross-service E2E coverage. |
+| [`constraint-tickets`](https://docs.corestory.ai/.well-known/agent-skills/constraint-tickets/SKILL.md) | Turn a CoreStory spec into constraint-style tickets, one constraint per ticket, and generate the completion hook that refuses to let an agent finish until each checkable constraint holds. Use when asked for constraint tickets, to turn this spec into tickets, spec to tickets, break the spec into tickets, decompose the spec, one constraint per ticket, a completion hook, a stop hook, an agentStop hook, a Copilot hook, a refusal gate, or to not let the agent finish until a constraint holds; generate the implementation spec from this feature request, spec from a feature request then tickets; or for any request to make an agent act on facts a feature request never states. |
 
 ### Modernization
 
