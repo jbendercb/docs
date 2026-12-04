@@ -6,6 +6,7 @@ icon: "cubes"
 ---
 
 import AgentInstallConventions from "/snippets/agent-install-conventions.mdx";
+import CoreStoryRolesNote from "/snippets/corestory-roles-note.mdx";
 
 ## Overview
 
@@ -14,6 +15,8 @@ Monolith-to-microservices is the most common enterprise modernization pattern �
 This variant playbook provides pattern-specific guidance for Phase 5 (Iterative Execution) of the [Code Modernization](/playbooks/code-modernization) workflow. It covers the unique challenges of monolith decomposition: finding natural service boundaries, introducing the Strangler Fig façade, decomposing shared databases, choosing communication patterns, and executing the Transform → Coexist → Eliminate cycle for each extracted service.
 
 CoreStory's role is critical here because the monolith's internal structure — the coupling patterns, data access hotspots, and hidden dependencies — is precisely what determines where services can and cannot be separated. CoreStory operates as an **Expert** for understanding what the monolith actually does (as opposed to what the architecture diagram says it does), and as a **Navigator** for guiding each service extraction step by step.
+
+<CoreStoryRolesNote />
 
 This playbook executes the work packages defined in [Decomposition & Sequencing](/playbooks/modernization/decomposition-sequencing). If you haven't yet broken the modernization plan into sequenced work packages, start there. This playbook picks up at the point where you have a specific component to extract and need pattern-specific guidance for the monolith-to-microservices migration.
 

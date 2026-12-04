@@ -6,12 +6,15 @@ icon: "magnifying-glass-chart"
 ---
 
 import AgentInstallConventions from "/snippets/agent-install-conventions.mdx";
+import CoreStoryRolesNote from "/snippets/corestory-roles-note.mdx";
 
 ## Overview
 
 Technical due diligence on acquisition targets traditionally relies on CTO interviews, manual code sampling, and documentation review — covering less than 10% of the actual codebase. Critical risks hide in the 90% nobody reads: hardcoded secrets in utility modules, GPL dependencies buried three layers deep, PII flowing unencrypted through forgotten microservices.
 
 CoreStory changes this equation. By ingesting and semantically understanding the target's entire codebase, it gives your diligence team an AI-powered analyst that can answer specific risk questions against the full codebase — not a sample. The agent operates as an **Expert** (explaining system behavior, architectural patterns, and data flows) and a **Navigator** (pointing to specific files, methods, and code paths where risks live).
+
+<CoreStoryRolesNote />
 
 **Who this is for:** M&A professionals, PE portfolio teams, technical diligence consultants, and acquiring engineering teams evaluating technology-heavy acquisitions.
 

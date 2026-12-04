@@ -6,6 +6,7 @@ icon: "bug"
 ---
 
 import AgentInstallConventions from "/snippets/agent-install-conventions.mdx";
+import CoreStoryRolesNote from "/snippets/corestory-roles-note.mdx";
 
 ## Overview
 
@@ -15,6 +16,8 @@ CoreStory serves two roles in this workflow:
 
 - **Expert** — answers questions about intended system behavior, invariants, business rules, and design history. This is context you can't get from code search alone; it synthesizes PRDs, technical specs, user stories, and code history into coherent answers.
 - **Navigator** — points to specific files, methods, and code paths relevant to a bug. Instead of blind searching, the agent gets directed guidance on where to look.
+
+<CoreStoryRolesNote />
 
 **When to use this:** Any bug that benefits from architectural understanding — which is most of them. Especially valuable for unfamiliar codebases, cross-component issues, bugs in complex state management, and onboarding new team members who need to fix things in code they've never seen.
 

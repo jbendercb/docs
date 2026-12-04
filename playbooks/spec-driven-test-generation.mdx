@@ -5,6 +5,7 @@ description: "Generate tests from behavioral specifications — not implementati
 icon: "flask-vial"
 ---
 
+import CoreStoryRolesNote from "/snippets/corestory-roles-note.mdx";
 
 ## Overview
 
@@ -13,6 +14,8 @@ Most AI-generated tests are implementation mirrors. An agent reads a function, i
 The problem isn't that AI agents can't write tests. It's that they don't know what the system is *supposed to do*. Without access to specifications — acceptance criteria, business rules, invariants, authorization policies, state machine definitions — an agent can only test what it sees in the code. And testing what the code does is not the same as testing what the code *should* do.
 
 CoreStory changes this equation. It ingests the full codebase alongside the PRD, TechSpec, and architectural documentation, then serves as a **Specification Expert** — an intelligence layer that can answer "what should this system do?" before the agent ever looks at implementation. This unlocks a fundamentally different approach to test generation: **specification-driven testing**, where the agent extracts behavioral specifications first, then generates tests that verify those specifications against the code.
+
+<CoreStoryRolesNote />
 
 ### Why Specification Before Code
 
