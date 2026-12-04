@@ -6,6 +6,7 @@ icon: "arrows-rotate"
 ---
 
 import AgentInstallConventions from "/snippets/agent-install-conventions.mdx";
+import CoreStoryRolesNote from "/snippets/corestory-roles-note.mdx";
 
 ## Overview
 
@@ -19,7 +20,9 @@ CoreStory provides persistent architectural intelligence across the entire moder
 
 - **Expert** — explains system behavior, architectural patterns, dependency chains, and data flows across the full codebase
 - **Navigator** — points to specific files, methods, and code paths where business logic, coupling, and risk live
-- **Verifier** — compares legacy and modernized implementations to confirm behavioral equivalence
+- **Verifier** — compares legacy and modernized implementations rule by rule, flags where behavior may differ, and recommends the tests that would settle it
+
+<CoreStoryRolesNote />
 
 These roles map to a simple temporal model: **before** migration, CoreStory accelerates discovery from months to days by producing a structured specification automatically. **During** migration, it guides and verifies each work package against that specification — business rules, data contracts, integration behavior. **After** migration, it persists as the living specification for the modernized system, preventing the documentation decay that causes the next legacy crisis.
 

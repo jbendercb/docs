@@ -6,6 +6,7 @@ icon: "sitemap"
 ---
 
 import AgentInstallConventions from "/snippets/agent-install-conventions.mdx";
+import CoreStoryRolesNote from "/snippets/corestory-roles-note.mdx";
 
 ## Overview
 
@@ -54,6 +55,8 @@ The primary deliverable is a structured **Business Rules Inventory**: a document
 | 4C | Flow-Trace Discovery | Trace end-to-end user flows to find behaviors missed by domain extraction | Expert + local code |
 | 5 | Documentation & Output | Produce the structured business rules document with confidence levels | Expert (gap-filling) |
 | 6 | Conversation Capture | Rename conversation with RESOLVED prefix | Knowledge capture |
+
+<CoreStoryRolesNote />
 
 The core principle is **Expert before Code**: query CoreStory for architectural understanding before navigating to specific code. CoreStory surfaces rules you wouldn't find through grep alone — implicit conventions, cross-layer interactions, and undocumented invariants. Verification then grounds those discoveries in reality — first through code inspection (4A), then by adversarially testing enforcement claims (4B), and finally by tracing user-facing flows end-to-end to catch behaviors that domain decomposition misses (4C).
 

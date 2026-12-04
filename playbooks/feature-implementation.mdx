@@ -6,6 +6,7 @@ icon: "code-branch"
 ---
 
 import AgentInstallConventions from "/snippets/agent-install-conventions.mdx";
+import CoreStoryRolesNote from "/snippets/corestory-roles-note.mdx";
 
 ## Overview
 
@@ -15,6 +16,8 @@ CoreStory serves two roles in this workflow:
 
 - **Expert** — answers questions about system architecture, design patterns, naming conventions, and invariants. The agent queries CoreStory to understand _how the system works_ and _what patterns to follow_ before coding.
 - **Navigator** — points to specific files, extension points, base classes, and data structures. The agent queries CoreStory to understand _where to implement_ and _what to reuse_.
+
+<CoreStoryRolesNote />
 
 This playbook shares its six-phase structure with the Bug Resolution playbook. The difference is the starting point: Bug Resolution starts from something broken, Feature Implementation starts from something that needs building. The questions asked in each phase shift accordingly.
 

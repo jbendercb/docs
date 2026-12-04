@@ -6,6 +6,7 @@ icon: "flask-vial"
 ---
 
 import AgentInstallConventions from "/snippets/agent-install-conventions.mdx";
+import CoreStoryRolesNote from "/snippets/corestory-roles-note.mdx";
 
 ## Overview
 
@@ -55,6 +56,8 @@ The primary deliverable is **executable test code** that matches the project's e
 | 4 | Coverage Gap Analysis | Map behavioral inventory against existing tests to identify what's missing | Navigator |
 | 5 | Test Generation & Validation | Generate test code, run it, verify tests are meaningful | — (local code + CoreStory validation) |
 | 6 | Completion & Capture | Review coverage, commit tests, rename conversation | Knowledge capture |
+
+<CoreStoryRolesNote />
 
 The core principle is **Specification before Code**: query CoreStory for behavioral specifications before examining source code or writing tests. This ensures tests verify *intended behavior*, not implementation accidents.
 
