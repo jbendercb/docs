@@ -8,9 +8,9 @@ export const SkillSource = ({ slug }) => {
   return (
     <div>
       <p>
-        This playbook is backed by one canonical skill file, <code>{slug}</code>. Download it
-        from <a href={url}>{url}</a> instead of copying it from this page, so you always get the
-        current version.
+        Skill file: <code>{slug}</code>. Download the current version from{" "}
+        <a href={url}>{url}</a>. It is the one canonical copy, so it never drifts from what the
+        installer ships.
       </p>
       <p>
         To install it with a single command (Claude Code, Codex, or <code>gh skill install</code>),
