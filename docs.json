@@ -113,6 +113,7 @@
                   "playbooks/v3/decomposition-sequencing",
                   "playbooks/v3/monolith-to-microservices",
                   "playbooks/v3/behavioral-verification",
+                  "playbooks/v3/traceability-report",
                   "playbooks/v3/vibe-modernization",
                   "playbooks/v3/vibe-conformance-audit"
                 ]
