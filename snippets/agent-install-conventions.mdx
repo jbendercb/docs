@@ -1,4 +1,4 @@
-The skill file shown below is plain markdown. The workflow it encodes works in any agentic harness — only the install location differs. Common conventions:
+The skill file linked above is plain markdown. The workflow it encodes works in any agentic harness — only the install location differs. Common conventions:
 
 | Harness | Install location |
 | --- | --- |
@@ -14,4 +14,6 @@ The skill file shown below is plain markdown. The workflow it encodes works in a
 Want a single install that works across the most harnesses? Append the content to `AGENTS.md` at your repository root. The [`AGENTS.md` spec](https://agents.md/) is read by Codex, Aider, Cursor, Factory, Jules, Gemini CLI, Windsurf, GitHub Copilot's coding agent, JetBrains Junie, Warp, and others — so a single file covers most users without harness-specific setup.
 </Tip>
 
-If your harness isn't listed, the SKILL.md content itself is portable — install it wherever your harness loads workflow context and adapt the activation step (auto-trigger, slash command, explicit invocation) to your harness's conventions.
+If your harness isn't listed, the downloaded SKILL.md content is portable — install it wherever your harness loads workflow context and adapt the activation step (auto-trigger, slash command, explicit invocation) to your harness's conventions.
+
+Configure the CoreStory MCP server first (see the [MCP Server Setup Guide](/getting-started/mcp-server-setup)). Once the skill is installed, it activates when your request matches its description, or you can ask for it by name.
