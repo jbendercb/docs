@@ -1,0 +1,67 @@
+---
+title: "Traceability Report"
+sidebarTitle: "Traceability Report"
+description: "Build a Master Traceability Report for one capability: user stories, source-verified legacy rules with file:line anchors, target components, and an equivalence classification per rule backed by named tests."
+icon: "diagram-predecessor"
+---
+
+## What it is for
+
+A single, standalone report that traces one capability from user stories to the legacy business rules that implement it (each anchored to `file:line`), on to the target components that carry those rules, and finally to an equivalence classification for every rule, backed by named tests where they exist. It also keeps an audit trail of every CoreStory call that fed the report.
+
+**Use it when**
+
+- You want a modernization spec that ties stories to rules and rules to code.
+- You have forward-engineered a component and want a per-rule equivalence report a reviewer can check.
+- You need to show where each claim came from, including where CoreStory was wrong and source reading corrected it.
+
+**Skip it when**
+
+- You want the full rules inventory for a module (use [Business Rules Extraction](/playbooks/v3/business-rules-extraction)).
+- You want a rule-by-rule comparison inside the governed modernization sequence (use [Behavioral Verification](/playbooks/v3/behavioral-verification)).
+
+## Prerequisites
+
+- A repository that CoreStory v3 has indexed. The skill checks this first with `status` and `corpus_info`, and stops if the snapshot is missing, the last ingest failed, or there are no rules. Setup is on the [CoreStory v3 playbooks overview](/playbooks/v3/index#install-corestory-v3).
+- The `corestory-local` plugin or the MCP connection, so the agent can reach the CoreStory v3 tools.
+- Python 3, to validate the payloads and build the HTML report with the scripts that ship with the skill.
+- A capability or business area to report on. The skill asks if you name none, or picks one and says why.
+- For equivalence backed by tests: the target code and a way to run its tests. Differential tests also need the legacy system to build.
+
+## How to invoke it
+
+- **Automatic.** With the Claude Code plugin, a session hook points the agent to the matching skill before it edits or answers. The agent picks `traceability-report` when the request fits.
+- **By name.** Ask for it directly (`/traceability-report` in Claude Code; the plugin may show it as `corestory-local:traceability-report`), or say "use the traceability-report skill" in other agents.
+- **From a rules file.** Without the plugin hook, add the one-line fallback from the [overview](/playbooks/v3/index#how-the-agent-finds-the-skills) to `CLAUDE.md` or `AGENTS.md`.
+
+## What it produces
+
+Under `traceability/`, or a folder you name, per use case:
+
+- Four JSON payloads (stories, legacy rules, target design, equivalence), checked against the schema that ships with the skill.
+- `audit-<UC>.jsonl`: one line per CoreStory call, with the report rules it fed.
+- `FINDINGS-<UC>.md`: the hard rules and why each is hard, where CoreStory was wrong or incomplete, gaps, and `Not verified`.
+- `report.html` and `audit-trail.html`, built by the skill's scripts.
+- If you ask for forward engineering: the target code, its tests and the recorded test run.
+
+## How it works
+
+1. Preflight with `status` and `corpus_info`; record the snapshot id for provenance and start the audit log.
+2. Reach the capability through the graph with `connections`, then gather candidate rules from the files its features cite (`rules_for`) and a `search` sweep for its key terms.
+3. Read every rule's evidence with `read_file`, then record its anchor, enforcement, scope and whether CoreStory's statement was confirmed, corrected or missing. Source wins.
+4. Write the stories, each owning a set of rules with a parity stance, then the target design.
+5. Classify each rule as Preserved, Modified, Missing or Discarded, and say how it is supported: a passing differential test against the executed legacy, a passing test written from source reading, static review only, or not built.
+6. Write the findings, validate the payloads and build the two HTML files.
+
+## Limits
+
+- One use case per run, kept to roughly 12 to 20 rules and 5 to 8 stories so the report stays readable.
+- A rule is marked test-proven only when a named test passed in the recorded run, and the report says whether the legacy system was executed. Anything else is labeled static review or not built.
+- Fields, constants or branches that nothing reads or reaches are reported as declared but not enforced, not as rules to port.
+- CoreStory reads and indexes code. It does not run or test it. Any test results in the output are the agent's own, from commands it ran.
+- Results describe the ingested snapshot, which may differ from your working tree if files changed since.
+- Hits from `search` are leads, not proof. The skill reads the cited lines before it relies on a rule, and lists what it could not check under `Not verified`.
+
+## Skill source
+
+The full recipe is the skill file itself: [`traceability-report/SKILL.md`](https://github.com/CoreStoryAI/agent-skills/blob/main/plugins/corestory-local/skills/traceability-report/SKILL.md) on GitHub, with its schema, report template and build scripts alongside.
